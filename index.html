@@ -164,6 +164,10 @@
   }
   .sound-btn:hover{background:rgba(255,255,255,.26)}
   .sound-btn svg{width:15px;height:15px;flex:none}
+  /* the icon shows the state (crossed out while muted), the label says what a tap does */
+  .sound-btn .waves{display:none}
+  .sound-btn.on .waves{display:inline}
+  .sound-btn.on .cross{display:none}
 
   /* ---- roles: a list on the left, one large render on the right ---- */
   .showcase{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);align-items:center}
@@ -351,9 +355,9 @@
         <source src="assets/hero-v5.mp4" type="video/mp4">
       </video>
       <button class="play-big" id="play-big" type="button" aria-label="Play the film"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
-      <button class="sound-btn" id="sound-btn" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-        <span id="sound-label">Sound on</span>
+      <button class="sound-btn" id="sound-btn" type="button" aria-label="Unmute the film">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        <span id="sound-label" aria-hidden="true">Unmute</span>
       </button>
     </div>
     <a class="btn hero-cta narrow" href="preorder/">Preorder for $400</a>
@@ -657,16 +661,17 @@
   var film = document.getElementById('film'), wantsPlay = !reduced;
   if(reduced){ film.removeAttribute('autoplay'); film.pause(); }
   var _unused = 0,
-      btn = document.getElementById('sound-btn'), label = document.getElementById('sound-label'), wave = document.getElementById('wave');
-  wave.style.opacity = '.25';
-  btn.addEventListener('click', function(){
-    film.muted = !film.muted;
-    var on = !film.muted;
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    label.textContent = on ? 'Sound off' : 'Sound on';
-    wave.style.opacity = on ? '1' : '.25';
+      btn = document.getElementById('sound-btn'), label = document.getElementById('sound-label');
+  /* one place sets the sound, so the icon and label always match what the film is doing */
+  function setSound(on){
+    film.muted = !on;
+    btn.classList.toggle('on', on);
+    label.textContent = on ? 'Mute' : 'Unmute';
+    btn.setAttribute('aria-label', on ? 'Mute the film' : 'Unmute the film');
     if(on){ wantsPlay = true; film.play().catch(function(){}); }
-  });
+  }
+  setSound(!film.muted);
+  btn.addEventListener('click', function(){ setSound(film.muted); });
   var frame = film.parentNode, big = document.getElementById('play-big'), check = null;
 
   /* if the browser refuses autoplay (iOS low power mode, data saver), show a real play button */
@@ -678,9 +683,7 @@
   }
   film.addEventListener('playing', function(){ frame.classList.remove('needs-tap'); clearTimeout(check); });
   big.addEventListener('click', function(){
-    film.muted = false; wantsPlay = true;
-    btn.setAttribute('aria-pressed','true'); label.textContent = 'Sound off'; wave.style.opacity = '1';
-    frame.classList.remove('needs-tap'); film.play().catch(function(){});
+    frame.classList.remove('needs-tap'); setSound(true);
   });
 
   /* the film autoplays from its own attribute; this only nudges browsers that ignored it,
