@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prism</title>
-<meta name="description" content="Prism is a lamp that helps you learn, play, and create, right on your desk. Six colors, nothing to wear.">
+<meta name="description" content="Prism is a lamp that helps you learn, play, and create, right on your desk. Seven colors, nothing to wear.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://meetprism.co/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -263,7 +263,10 @@
     mask-image:linear-gradient(to bottom,#000 66%,transparent 100%);
   }
   .swatches{display:flex;justify-content:center;gap:12px;margin-top:22px}
-  .swatches i{width:16px;height:16px;border-radius:50%;display:block}
+  .swatches a{width:18px;height:18px;border-radius:50%;display:block;box-shadow:0 0 0 0 #fff,0 0 0 0 var(--fg);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .swatches a{position:relative}
+  .swatches a::after{content:"";position:absolute;inset:-6px}   /* a bigger target for thumbs */
+  .swatches a:hover,.swatches a:focus-visible{transform:scale(1.15);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--fg);outline:none}
 
   /* ---- faq ---- */
   .faq{max-width:760px;margin:clamp(32px,5vh,48px) auto 0;border-top:1px solid var(--line)}
@@ -369,9 +372,15 @@
     <div class="wrap">
       <div class="head">
         <h2 class="reveal">Which one&rsquo;s <em>yours</em>?</h2>
-        <div class="swatches reveal d1" aria-hidden="true">
-          <i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--green)"></i><i style="background:var(--blue)"></i><i style="background:var(--violet)"></i>
-        </div>
+        <nav class="swatches reveal d1" aria-label="Preorder in a color">
+          <a href="preorder/?color=red" style="background:#DF3838" aria-label="Red" title="Red"></a>
+          <a href="preorder/?color=orange" style="background:#FA843C" aria-label="Orange" title="Orange"></a>
+          <a href="preorder/?color=yellow" style="background:#FAD258" aria-label="Yellow" title="Yellow"></a>
+          <a href="preorder/?color=green" style="background:#228F5D" aria-label="Green" title="Green"></a>
+          <a href="preorder/?color=blue" style="background:#1A6ED8" aria-label="Blue" title="Blue"></a>
+          <a href="preorder/?color=violet" style="background:#8A66D6" aria-label="Violet" title="Violet"></a>
+          <a href="preorder/?color=pink" style="background:#F27DB0" aria-label="Pink" title="Pink"></a>
+        </nav>
       </div>
       <div class="stage reveal d1">
         <img src="assets/bouquet.webp" alt="Six Prism lamps in red, orange, yellow, green, blue, and violet, fanned like a bouquet" width="1702" height="1043" loading="lazy">
