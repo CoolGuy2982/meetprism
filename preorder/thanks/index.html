@@ -28,7 +28,6 @@
   .glow img{width:100%;height:auto;mix-blend-mode:multiply;position:relative}
   .glow::before{content:"";position:absolute;left:10%;right:10%;bottom:4%;height:24%;background:var(--prism);filter:blur(44px);opacity:.3;border-radius:50%}
   h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin-top:28px;text-wrap:balance}
-  h1 em{font-style:italic;font-weight:700}
   p{color:var(--dim);margin:14px auto 0;max-width:42ch;text-wrap:pretty}
   .rule{width:120px;height:2px;background:var(--prism);border-radius:2px;margin:28px auto}
   a.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;font-size:15px;transition:transform .35s var(--ease)}
@@ -44,7 +43,7 @@
 <main>
   <div>
     <div class="glow in"><img id="pic" src="../../assets/lineup.webp" alt="" width="2000" height="1116"></div>
-    <h1 class="in d1" id="head">A <em>Prism</em> is on its way.</h1>
+    <h1 class="in d1" id="head">A Prism is on its way</h1>
     <p class="in d1">Thank you for your order. Delivery is estimated for April 2027, and we'll email you before your lamp ships.</p>
     <div class="rule in d2"></div>
     <p class="in d2" style="margin:0 auto 24px">Questions? <a href="mailto:hi@lightcompany.ai" style="color:var(--fg)">hi@lightcompany.ai</a></p>
@@ -58,7 +57,7 @@
   var id; try{ id = sessionStorage.getItem('prism-color'); }catch(e){}
   var names = {red:'red',orange:'orange',yellow:'yellow',green:'green',blue:'blue',violet:'violet',pink:'pink'};
   if(!id || !names[id]) return;
-  document.getElementById('head').innerHTML = 'Your ' + names[id] + ' <em>Prism</em> is on its way.';
+  document.getElementById('head').innerHTML = 'Your ' + names[id] + ' Prism is on its way';
   if(id !== 'pink'){
     var pic = document.getElementById('pic');
     pic.src = '../../assets/colors/' + id + '.webp'; pic.width = 1200; pic.height = 735;
