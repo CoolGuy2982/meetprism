@@ -188,9 +188,8 @@
   /* on a desktop the whole showcase fits one screen: the square is capped by the viewport height,
      and the list tightens on short screens */
   @media (min-width:901px){
-    /* --pad sizes the square; the bottom gets real air before the gallery band, outside that sum */
-    #made-for-you{--pad:clamp(40px,7vh,96px);padding-top:var(--pad);padding-bottom:clamp(110px,18vh,200px)}
-    #gallery{padding-top:clamp(110px,18vh,200px)}
+    /* --pad sizes the square; the top keeps the normal section air after the gallery band, outside that sum */
+    #made-for-you{--pad:clamp(40px,7vh,96px);padding-bottom:var(--pad)}
     .show-stage{width:min(100%,calc(100svh - var(--nav) - 2 * var(--pad)));margin-left:auto}
     .show-copy h2{font-size:min(3.4rem,4.6vh)}
     .show-list{margin-top:min(30px,2.6vh)}
@@ -386,39 +385,6 @@
     </div>
   </section>
 
-  <!-- ═══ ROLES: one image at a time, chosen from a list ═══ -->
-  <section id="made-for-you">
-    <div class="wrap showcase">
-      <div class="show-copy">
-        <h2 class="reveal">Made for whatever’s on your desk</h2>
-        <ul class="show-list reveal d1" role="tablist" id="show-list">
-          <li><button type="button" role="tab" aria-selected="false" data-i="0">Tutor</button></li>
-          <li><button type="button" role="tab" aria-selected="false" data-i="1">Piano teacher</button></li>
-          <li><button type="button" role="tab" aria-selected="false" data-i="2">Reading partner</button></li>
-          <li><button type="button" role="tab" aria-selected="false" data-i="3">Flashcard maker</button></li>
-          <li><button type="button" role="tab" aria-selected="true" data-i="4">Chess board</button></li>
-          <li><button type="button" role="tab" aria-selected="false" data-i="5">Language coach</button></li>
-          <li><button type="button" role="tab" aria-selected="false" data-i="6">Lab bench</button></li>
-          <li><button type="button" role="tab" aria-selected="false" data-i="7">Drawing guide</button></li>
-          <li><button type="button" role="tab" aria-selected="false" data-i="8">Arcade</button></li>
-          <li><button type="button" role="tab" aria-selected="false" data-i="9">Second screen</button></li>
-        </ul>
-      </div>
-      <div class="show-stage reveal d1" id="show-stage" aria-live="polite">
-        <img src="assets/role-tutor.webp" alt="Tutor" width="1024" height="1024" loading="lazy" decoding="async">
-        <img src="assets/role-piano.webp" alt="Piano teacher" width="1024" height="1024" loading="lazy" decoding="async">
-        <img src="assets/role-reading.webp" alt="Reading partner" width="1024" height="1024" loading="lazy" decoding="async">
-        <img src="assets/role-flashcards.webp" alt="Flashcard maker" width="1024" height="1024" loading="lazy" decoding="async">
-        <img src="assets/role-chess.webp" alt="Chess board" width="1024" height="1024" class="on" decoding="async">
-        <img src="assets/role-language.webp" alt="Language coach" width="1024" height="1024" loading="lazy" decoding="async">
-        <img src="assets/role-lab.webp" alt="Lab bench" width="1024" height="1024" loading="lazy" decoding="async">
-        <img src="assets/role-drawing.webp" alt="Drawing guide" width="1024" height="1024" loading="lazy" decoding="async">
-        <img src="assets/role-arcade.webp" alt="Arcade" width="1024" height="1024" loading="lazy" decoding="async">
-        <img src="assets/role-screen.webp" alt="Second screen" width="1024" height="1024" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
-
   <!-- ═══ GALLERY ═══ -->
   <section class="band" id="gallery" style="padding-left:0;padding-right:0">
     <div class="rail-head">
@@ -471,6 +437,39 @@
         <div class="media"><img src="assets/gallery/dodger-v2.webp" alt="" width="720" height="540" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
         <h3>Dodger</h3>
       </button>
+    </div>
+  </section>
+
+  <!-- ═══ ROLES: one image at a time, chosen from a list ═══ -->
+  <section id="made-for-you">
+    <div class="wrap showcase">
+      <div class="show-copy">
+        <h2 class="reveal">Made for whatever’s on your desk</h2>
+        <ul class="show-list reveal d1" role="tablist" id="show-list">
+          <li><button type="button" role="tab" aria-selected="false" data-i="0">Tutor</button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-i="1">Piano teacher</button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-i="2">Reading partner</button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-i="3">Flashcard maker</button></li>
+          <li><button type="button" role="tab" aria-selected="true" data-i="4">Chess board</button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-i="5">Language coach</button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-i="6">Lab bench</button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-i="7">Drawing guide</button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-i="8">Arcade</button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-i="9">Second screen</button></li>
+        </ul>
+      </div>
+      <div class="show-stage reveal d1" id="show-stage" aria-live="polite">
+        <img src="assets/role-tutor.webp" alt="Tutor" width="1024" height="1024" loading="lazy" decoding="async">
+        <img src="assets/role-piano.webp" alt="Piano teacher" width="1024" height="1024" loading="lazy" decoding="async">
+        <img src="assets/role-reading.webp" alt="Reading partner" width="1024" height="1024" loading="lazy" decoding="async">
+        <img src="assets/role-flashcards.webp" alt="Flashcard maker" width="1024" height="1024" loading="lazy" decoding="async">
+        <img src="assets/role-chess.webp" alt="Chess board" width="1024" height="1024" class="on" decoding="async">
+        <img src="assets/role-language.webp" alt="Language coach" width="1024" height="1024" loading="lazy" decoding="async">
+        <img src="assets/role-lab.webp" alt="Lab bench" width="1024" height="1024" loading="lazy" decoding="async">
+        <img src="assets/role-drawing.webp" alt="Drawing guide" width="1024" height="1024" loading="lazy" decoding="async">
+        <img src="assets/role-arcade.webp" alt="Arcade" width="1024" height="1024" loading="lazy" decoding="async">
+        <img src="assets/role-screen.webp" alt="Second screen" width="1024" height="1024" loading="lazy" decoding="async">
+      </div>
     </div>
   </section>
 
