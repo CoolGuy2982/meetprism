@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism launches Monday</title>
+<meta name="description" content="An early look at the launch post.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meetprism.co/launch/">
+<meta property="og:title" content="Prism launches Monday">
+<meta property="og:description" content="An early look at the launch post.">
+<meta property="og:image" content="https://meetprism.co/assets/bouquet.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{--fg:#1d1d1f;--dim:#6e6e73;--line:rgba(0,0,0,.1);--gutter:clamp(20px,5vw,72px);--nav:52px}
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:#fff;color:var(--fg);line-height:1.45;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  header{height:var(--nav);display:flex;align-items:center;padding:0 var(--gutter);border-bottom:1px solid rgba(0,0,0,.06)}
+  .wordmark{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--fg);text-decoration:none}
+  .wordmark img{height:18px;width:auto;display:block}
+
+  main{
+    max-width:1120px;margin:0 auto;padding:clamp(32px,7vh,72px) var(--gutter) 80px;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);column-gap:clamp(40px,7vw,96px);align-items:start;
+  }
+  .ask{position:sticky;top:clamp(32px,7vh,72px)}
+  h1{font-size:clamp(2.2rem,3.8vw,3rem);font-weight:600;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+  .ask p{margin-top:18px;font-size:17px;color:var(--dim);max-width:36ch}
+  .count{display:grid;grid-template-columns:repeat(4,1fr);max-width:360px;margin-top:30px}
+  .count b{display:block;font-size:clamp(2.4rem,4vw,2.9rem);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+  .count span{display:block;margin-top:7px;font-size:13px;color:var(--dim)}
+  .ask .when{margin-top:16px;font-size:15px}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:14px 22px;
+    border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:500;letter-spacing:-.01em;
+    background:var(--fg);color:#fff;text-decoration:none;cursor:pointer;transition:background .2s;
+  }
+  .btn:hover{background:#000}
+  .btn.light{background:#f0f0f3;color:var(--fg)}
+  .btn.light:hover{background:#e6e6ea}
+  .btn:focus-visible,textarea:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+  .actions{display:grid;gap:10px;margin-top:28px;max-width:360px}
+
+  /* ---- the thread ---- */
+  .thread{border:1px solid var(--line);border-radius:20px;padding:20px 20px 4px}
+  .post{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;position:relative;padding-bottom:22px}
+  .post:not(:last-child)::before{content:"";position:absolute;left:19px;top:46px;bottom:4px;width:2px;background:#e3e3e8}
+  .post > img{width:40px;height:40px;border-radius:50%;display:block}
+  .who{font-size:15px;font-weight:600;line-height:20px}
+  .who span{font-weight:400;color:var(--dim)}
+  .text{font-size:16px;line-height:1.42;margin-top:2px}
+  .text p + p{margin-top:1em}
+  .text a{color:#1A6ED8;text-decoration:none}
+  .text a:hover{text-decoration:underline}
+  .post video,.card{display:block;width:100%;margin-top:14px;border-radius:16px;border:1px solid var(--line);background:#fff}
+  .post video{aspect-ratio:16/9;background:#000}
+  .card{overflow:hidden;position:relative;text-decoration:none}
+  .card img{display:block;width:100%;height:auto}
+  .card span{position:absolute;left:12px;bottom:12px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff;font-size:13px}
+
+  /* ---- feedback ---- */
+  .feedback{grid-column:2;margin-top:36px}
+  h2{font-size:22px;font-weight:600;letter-spacing:-.025em}
+  .feedback p{margin-top:6px;font-size:15px;color:var(--dim)}
+  textarea{
+    display:block;width:100%;min-height:112px;margin:16px 0 10px;padding:14px 16px;resize:vertical;
+    border:1px solid rgba(0,0,0,.18);border-radius:14px;background:#fff;color:var(--fg);font:inherit;font-size:16px;
+  }
+  .feedback .status{min-height:22px;margin-top:10px;color:var(--fg)}
+
+  @media (max-width:860px){
+    main{grid-template-columns:minmax(0,1fr);max-width:600px;row-gap:36px}
+    .ask{position:static}
+    .actions,.count{max-width:none}
+    .thread{padding:16px 14px 0;border-radius:18px}
+    .feedback{grid-column:1;margin-top:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="wordmark" href="../"><img src="../assets/prism-mark.svg" alt="" width="22" height="18">Prism</a>
+</header>
+
+<main>
+  <section class="ask">
+    <div id="before">
+      <h1>I'm launching Prism on Monday</h1>
+      <p>Here's the post before anyone else sees it. If you like it, a repost in the first 15 minutes would help me so much.</p>
+      <div class="count" id="count" aria-hidden="true">
+        <div><b>0</b><span>days</span></div><div><b>00</b><span>hours</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>sec</span></div>
+      </div>
+      <p class="when" id="when">Monday, December 28 at 12:00 PM EST</p>
+      <div class="actions">
+        <a class="btn" id="gcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Repost%20Omkar%27s%20Prism%20launch&amp;dates=20261228T170000Z/20261228T171500Z&amp;details=The%20post%20is%20on%20X.%20Open%20it%20from%20https%3A%2F%2Fmeetprism.co%2Flaunch%2F">Add to Google Calendar</a>
+        <a class="btn light" href="launch.ics">Apple or Outlook calendar</a>
+      </div>
+      <p>Please keep it between us until then :)</p>
+    </div>
+    <div id="after" hidden>
+      <h1>Prism is live on X</h1>
+      <p>If you like it, a repost right now would help me so much. Thank you!!</p>
+      <div class="actions"><a class="btn" id="open" target="_blank" rel="noopener" href="https://x.com/meetprismco">Open the post</a></div>
+    </div>
+  </section>
+
+  <section class="thread" aria-label="Preview of the launch post">
+    <article class="post">
+      <img src="avatar.jpg" alt="" width="40" height="40">
+      <div>
+        <div class="who">Omkar <span>· <span class="stamp">Preview</span></span></div>
+        <div class="text">
+          <p>I'm 19 and I invented the next computer from my college dorm room.</p>
+          <p>7 months ago I wanted AI help with my homework right on the paper, so I went and built a lamp to help me.</p>
+          <p>This fall, it went viral on IG, and it felt like I went through a portal.</p>
+          <p>I realized it can make intelligence useful for anything in the real world.</p>
+          <p>Today I'm finally launching Prism!! Pre-orders open :)</p>
+        </div>
+        <video controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4"></video>
+      </div>
+    </article>
+
+    <article class="post">
+      <img src="avatar.jpg" alt="" width="40" height="40">
+      <div>
+        <div class="who">Omkar</div>
+        <div class="text">
+          <p>Pre-order here: <a href="../preorder/">meetprism.co/preorder</a></p>
+          <p>We think Prism is the next generation of Human Computer Interaction.</p>
+          <p>Right now all the AI is stuck inside your laptop and phone, so you have to stop what you're doing and go to it. We want it to come to you, on your paper, your desk, your piano, whatever you're already using.</p>
+          <p>Kind of like Skydive but for the physical world.</p>
+        </div>
+        <a class="card" href="../preorder/"><img src="../assets/bouquet.webp" alt="Six Prism lamps in red, orange, yellow, green, blue, and violet" width="1702" height="1043" loading="lazy"><span>Buy Prism: Founders' Edition</span></a>
+      </div>
+    </article>
+
+    <article class="post">
+      <img src="avatar.jpg" alt="" width="40" height="40">
+      <div>
+        <div class="who">Omkar</div>
+        <div class="text">
+          <p>We think intelligence can empower humans when it helps you in your real world, and this is the core of our mission. To empower humans.</p>
+          <p>We're currently exploring applications in robotics and robotics training.</p>
+          <p>Follow us <a href="https://x.com/meetprismco" target="_blank" rel="noopener">@meetprismco</a></p>
+          <p>To close, it's been so fun working on this. Thanks for checking it out, it truly does mean a lot to me. And thank you to all my friends and the random people on the internet who've supported me!!</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="feedback" id="feedback">
+    <h2>What would you change?</h2>
+    <p>Be honest, there's still time to fix it.</p>
+    <textarea id="note" aria-label="Your feedback" placeholder="Anything confusing, boring or cringe"></textarea>
+    <button class="btn light" id="send" type="button">Send to Omkar</button>
+    <p class="status" id="status" role="status"></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  /* Paste the post's link here once it is up, e.g. 'https://x.com/you/status/123' */
+  var POST_URL = '';
+  var LAUNCH = new Date('2026-12-28T17:00:00Z');   /* noon Eastern */
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  $('when').textContent = new Intl.DateTimeFormat('en-US',
+    {weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(LAUNCH);
+
+  /* no link yet: a live search for the first line finds it */
+  $('open').href = POST_URL || 'https://x.com/search?f=live&q=' +
+    encodeURIComponent('"I invented the next computer from my college dorm room"');
+
+  function flip(){
+    var live = Date.now() >= LAUNCH.getTime();
+    $('before').hidden = live; $('after').hidden = !live; $('feedback').hidden = live;
+    if (live) document.title = 'Prism is live on X';
+    return live;
+  }
+
+  var cells = $('count').querySelectorAll('b');
+  function tick(){
+    if (flip()) return;
+    var left = LAUNCH.getTime() - Date.now(), s = Math.ceil(left / 1000);
+    [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach(function(n, i){
+      cells[i].textContent = i ? String(n).padStart(2, '0') : n;
+      if (!i) cells[0].nextElementSibling.textContent = n === 1 ? 'day' : 'days';
+    });
+    setTimeout(tick, left % 1000 || 1000);   /* wake exactly on the next second */
+  }
+  tick();
+
+  /* The site has no server, so feedback goes back through whatever app they pick */
+  var phone = matchMedia('(pointer:coarse)').matches && navigator.share;
+  if (!phone) $('send').textContent = 'Copy to send to Omkar';
+  $('send').addEventListener('click', async function(){
+    var note = $('note').value.trim(), say = $('status');
+    if (!note) { say.textContent = 'Write something first'; $('note').focus(); return; }
+    var text = 'Prism post feedback: ' + note;
+    try {
+      if (phone) { await navigator.share({text:text}); say.textContent = 'Thank you!!'; }
+      else { await navigator.clipboard.writeText(text); say.textContent = 'Copied, now paste it in a message to me'; }
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+      $('note').select(); say.textContent = "Couldn't do that here, copy the text and message it to me";
+    }
+  });
+})();
+</script>
+</body>
+</html>
