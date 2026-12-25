@@ -120,7 +120,8 @@
     <div id="after" hidden>
       <h1>Prism is live on X</h1>
       <p>If you like it, a repost right now would help me so much. Thank you!!</p>
-      <div class="actions"><a class="btn" id="open" target="_blank" rel="noopener" href="https://x.com/meetprismco">Open the post</a></div>
+      <div class="actions"><a class="btn" id="open" target="_blank" rel="noopener" href="https://x.com/omkarmamid">Open it on X</a></div>
+      <p id="going" hidden>Taking you there in a few seconds</p>
     </div>
   </section>
 
@@ -128,7 +129,7 @@
     <article class="post">
       <img src="avatar.jpg" alt="" width="40" height="40">
       <div>
-        <div class="who">Omkar <span>· <span class="stamp">Preview</span></span></div>
+        <div class="who">Omkar <span>@omkarmamid · <span class="stamp">Preview</span></span></div>
         <div class="text">
           <p>I'm 19 and I invented the next computer from my college dorm room.</p>
           <p>7 months ago I wanted AI help with my homework right on the paper, so I went and built a lamp to help me.</p>
@@ -143,7 +144,7 @@
     <article class="post">
       <img src="avatar.jpg" alt="" width="40" height="40">
       <div>
-        <div class="who">Omkar</div>
+        <div class="who">Omkar <span>@omkarmamid</span></div>
         <div class="text">
           <p>Pre-order here: <a href="../preorder/">meetprism.co/preorder</a></p>
           <p>We think Prism is the next generation of Human Computer Interaction.</p>
@@ -157,7 +158,7 @@
     <article class="post">
       <img src="avatar.jpg" alt="" width="40" height="40">
       <div>
-        <div class="who">Omkar</div>
+        <div class="who">Omkar <span>@omkarmamid</span></div>
         <div class="text">
           <p>We think intelligence can empower humans when it helps you in your real world, and this is the core of our mission. To empower humans.</p>
           <p>We're currently exploring applications in robotics and robotics training.</p>
@@ -188,14 +189,24 @@
   $('when').textContent = new Intl.DateTimeFormat('en-US',
     {weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(LAUNCH);
 
-  /* no link yet: a live search for the first line finds it */
-  $('open').href = POST_URL || 'https://x.com/search?f=live&q=' +
-    encodeURIComponent('"I invented the next computer from my college dorm room"');
+  var DEST = POST_URL || 'https://x.com/omkarmamid';
+  $('open').href = DEST;
+
+  /* Computers go to X by themselves. Phones keep the button: a tap opens the X app,
+     while an automatic redirect lands in a browser where most people aren't signed in. */
+  var auto = !matchMedia('(pointer:coarse)').matches, early = Date.now() < LAUNCH.getTime(), gone = false;
+  function go(){
+    if (gone || !auto) return;
+    gone = true;
+    $('going').hidden = false;
+    /* people watching the countdown wait a moment, since X can post a few seconds late */
+    setTimeout(function(){ location.replace(DEST); }, early ? 10000 : 1500);
+  }
 
   function flip(){
     var live = Date.now() >= LAUNCH.getTime();
     $('before').hidden = live; $('after').hidden = !live; $('feedback').hidden = live;
-    if (live) document.title = 'Prism is live on X';
+    if (live) { document.title = 'Prism is live on X'; go(); }
     return live;
   }
 
