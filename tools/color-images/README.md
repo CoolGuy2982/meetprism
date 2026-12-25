@@ -3,7 +3,8 @@
 `assets/colors/<color>.webp` are the buy page's photos: the bouquet with the chosen lamp's
 head at full strength and the other five heads faded back. The black arms always stay
 solid: they cross each other in the photo, so fading some of them can't look right. `none.webp` is used for pink,
-which has no photo yet. All of them come from `assets/bouquet.webp`.
+which has no photo yet. `black.webp` is
+the same photo with the yellow head repainted black (`black.py`), since no black lamp is in it. All of them come from `assets/bouquet.webp`.
 
 Rebuild them from the repo root (needs Python with numpy, scipy and Pillow; takes a few minutes):
 

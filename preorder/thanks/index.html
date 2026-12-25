@@ -55,7 +55,7 @@
 /* The order page remembers the color picked before checkout; name it here if we have it */
 (function(){
   var id; try{ id = sessionStorage.getItem('prism-color'); }catch(e){}
-  var names = {red:'red',orange:'orange',yellow:'yellow',green:'green',blue:'blue',violet:'violet',pink:'pink'};
+  var names = {red:'red',orange:'orange',yellow:'yellow',green:'green',blue:'blue',violet:'violet',pink:'pink',black:'black'};
   if(!id || !names[id]) return;
   document.getElementById('head').innerHTML = 'Your ' + names[id] + ' Prism is on its way';
   if(id !== 'pink'){

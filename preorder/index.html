@@ -63,6 +63,7 @@
   }
   .shot img.on{opacity:1}
   body[data-color="pink"] .shot::before{opacity:.75;height:34%}   /* no pink photo yet: let the light carry it */
+  body[data-color="black"] .shot::before{opacity:.12}   /* a soft shadow, not a dark smudge */
 
   /* ---- one question, one answer, one button ---- */
   h1{font-size:clamp(2.2rem,3.6vw,3rem);font-weight:600;letter-spacing:-.035em;line-height:1.05}
@@ -112,7 +113,8 @@
     .pay{margin-top:22px;padding-top:20px}
     .go{margin-top:18px}
   }
-  @media (max-width:380px){ .swatches{gap:12px} .swatches label{width:36px;height:36px} }
+  /* phones: all eight dots share one row */
+  @media (max-width:460px){ .swatches{flex-wrap:nowrap;gap:9px} .swatches label{flex:1 1 0;max-width:40px;width:auto;height:auto;aspect-ratio:1} }
   @media (prefers-reduced-motion:reduce){ .shot img,.shot::before{transition:none} }
 </style>
 </head>
@@ -132,6 +134,7 @@
       <img data-for="green" src="../assets/colors/green.webp" alt="Prism in green" width="1200" height="735">
       <img data-for="blue" src="../assets/colors/blue.webp" alt="Prism in blue" width="1200" height="735">
       <img data-for="violet" src="../assets/colors/violet.webp" alt="Prism in violet" width="1200" height="735">
+      <img data-for="black" src="../assets/colors/black.webp" alt="Prism in black" width="1200" height="735">
       <img data-for="pink" src="../assets/colors/none.webp" alt="Prism; pink has not been photographed yet" width="1200" height="735">
     </div>
 
@@ -166,7 +169,8 @@
     {id:'green',  name:'Green',  hex:'#228F5D'},
     {id:'blue',   name:'Blue',   hex:'#1A6ED8'},
     {id:'violet', name:'Violet', hex:'#8A66D6'},
-    {id:'pink',   name:'Pink',   hex:'#F27DB0', note:'New. Not photographed yet.'}
+    {id:'pink',   name:'Pink',   hex:'#F27DB0', note:'New. Not photographed yet.'},
+    {id:'black',  name:'Black',  hex:'#1D1D1F'}
   ];
   var LINK = 'https://buy.stripe.com/cNicN54dN5vw1zhcYedIA06';
   var wrap = document.getElementById('swatches'), shots = document.querySelectorAll('#shot img'),
