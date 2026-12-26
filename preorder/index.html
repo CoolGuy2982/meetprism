@@ -99,6 +99,18 @@
   .go.going{opacity:.7;pointer-events:none}
   .fine{margin-top:14px;font-size:13px;color:var(--dim);text-align:center}
 
+  /* ---- sold out: the checkout becomes an email box ---- */
+  [hidden]{display:none !important}
+  .wait input{
+    display:block;width:100%;margin-top:20px;padding:15px 18px;border-radius:14px;border:1px solid rgba(0,0,0,.22);
+    background:#fff;color:var(--fg);font:inherit;font-size:17px;
+  }
+  .wait input:focus-visible{outline:2px solid #0A84FF;outline-offset:1px}
+  .wait .go{margin-top:12px}
+  .wait .go:disabled{opacity:.6;cursor:default}
+  .wait .status{margin-top:12px;font-size:14px;min-height:21px}
+  .pay + .wait{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+
   footer{padding:22px var(--gutter);font-size:12px;color:#86868b;border-top:1px solid rgba(0,0,0,.06)}
 
   @media (max-width:860px){
@@ -147,12 +159,20 @@
         <p class="name" id="name" aria-live="polite"></p>
       </fieldset>
 
-      <div class="pay">
+      <div class="pay" id="pay">
         <p class="price">$299.99</p>
         <p class="terms">Plus $24.99 shipping. Delivers April 2027.</p>
         <a class="go" id="go" href="https://buy.stripe.com/cNicN54dN5vw1zhcYedIA06" aria-disabled="true">Choose a color</a>
         <p class="fine">Full refund any time before it ships.</p>
       </div>
+
+      <form class="wait" id="wait" novalidate hidden>
+        <p class="q" id="wait-title">Sold out at checkout?</p>
+        <p class="terms">Leave your email and we'll write to you when more are available.</p>
+        <input id="email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Email" aria-label="Email" aria-describedby="wait-status">
+        <button class="go" id="join" type="submit">Email me</button>
+        <p class="status" id="wait-status" role="status"></p>
+      </form>
     </div>
   </div>
 </main>
@@ -161,6 +181,10 @@
 
 <script>
 (function(){
+  /* Set this to true when all 50 are sold: the checkout button is replaced by the email box.
+     meetprism.co/preorder/#waitlist shows that version any time. */
+  var SOLD_OUT = false;
+
   /* `id` reaches Stripe as the Checkout Session's client_reference_id */
   var COLORS = [
     {id:'red',    name:'Red',    hex:'#DF3838'},
@@ -194,7 +218,7 @@
     go.textContent = 'Continue';
     go.removeAttribute('aria-disabled');
     go.href = LINK + '?client_reference_id=' + id;
-    if(!quiet){ try{ history.replaceState(null, '', '?color=' + id); }catch(e){} }
+    if(!quiet){ try{ history.replaceState(null, '', '?color=' + id + location.hash); }catch(e){} }
   }
 
   wrap.addEventListener('change', function(e){ pick(e.target.value); });
@@ -203,11 +227,41 @@
 
   go.addEventListener('click', function(e){
     if(!current){ e.preventDefault(); wrap.querySelector('input').focus(); return; }
-    try{ sessionStorage.setItem('prism-color', current.id); }catch(err){}
+    try{ sessionStorage.setItem('prism-color', current.id); sessionStorage.setItem('prism-checkout', '1'); }catch(err){}
     if(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
     go.classList.add('going');
   });
-  window.addEventListener('pageshow', function(){ go.classList.remove('going'); });
+
+  /* The email box. Answers land in the Google Form "Prism waitlist" */
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSecl_gXHI2zPjhCwdwrQQajHuzh3zF8sanDCvJtaIudGodwyg/formResponse';
+  var $ = function(id){ return document.getElementById(id); };
+  function showWait(){
+    var sold = SOLD_OUT || location.hash === '#waitlist', back = false;
+    /* back from Stripe without an order: it may have sold out there before this page was updated */
+    try{ back = sessionStorage.getItem('prism-checkout') === '1'; }catch(e){}
+    $('pay').hidden = sold;
+    $('wait').hidden = !(sold || back);
+    $('wait').classList.toggle('pay', sold);
+    $('wait-title').textContent = sold ? "The Founders' Edition is sold out" : 'Sold out at checkout?';
+  }
+  showWait();
+  window.addEventListener('hashchange', showWait);
+  window.addEventListener('pageshow', function(){ go.classList.remove('going'); showWait(); });
+
+  $('wait').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var email = $('email'), say = $('wait-status'), btn = $('join');
+    email.value = email.value.trim();
+    if(!email.value || !email.checkValidity()){ say.textContent = 'Enter a valid email'; email.focus(); return; }
+    btn.disabled = true; say.textContent = 'Sending';
+    try{
+      /* Google doesn't let the page read its reply, so only a failed connection shows up as an error */
+      await fetch(FORM, {method:'POST', mode:'no-cors', body:new URLSearchParams({
+        'entry.1467214650':email.value, 'entry.391846125':current ? current.name : ''})});
+      email.value = ''; say.textContent = "You're on the list, thank you!!";
+    }catch(err){ say.textContent = "That didn't send, try again in a sec"; }
+    btn.disabled = false;
+  });
 })();
 </script>
 </body>
