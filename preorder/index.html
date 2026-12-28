@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Buy Prism</title>
-<meta name="description" content="Prism Founders' Edition. Seven colors, 50 made. $299.99, delivers April 2027.">
+<meta name="description" content="Prism is a desk lamp that turns your desk into a touchscreen. See what it does, what's in the box and the full specs. $299.99, delivers April 2027.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://meetprism.co/preorder/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="product">
 <meta property="og:url" content="https://meetprism.co/preorder/">
 <meta property="og:title" content="Buy Prism: Founders' Edition">
-<meta property="og:description" content="Seven colors, 50 made. $299.99.">
+<meta property="og:description" content="A desk lamp that turns your desk into a touchscreen. Eight colors, 50 made. $299.99.">
 <meta property="og:image" content="https://meetprism.co/assets/bouquet.webp">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -111,6 +111,31 @@
   .wait .status{margin-top:12px;font-size:14px;min-height:21px}
   .pay + .wait{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
 
+  .what{margin-top:16px;font-size:17px;line-height:1.45;max-width:36ch}
+  .more{display:inline-block;margin-top:10px;font-size:15px;color:#1A6ED8;text-decoration:none}
+  .more:hover{text-decoration:underline}
+
+  /* ---- everything you'd want to know before paying ---- */
+  .info{width:100%;max-width:calc(1160px + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter) clamp(56px,9vh,96px)}
+  .info section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px clamp(32px,6vw,96px);padding:clamp(36px,6vh,56px) 0;border-top:1px solid var(--line);scroll-margin-top:0}
+  h2{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+  .info .does{grid-template-columns:minmax(0,1fr);gap:28px}
+  .big{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .big > div{background:var(--tile);border-radius:20px;padding:clamp(22px,2.6vw,32px)}
+  .big b{display:block;font-size:clamp(1.4rem,2.2vw,1.75rem);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+  .big p{margin-top:8px;font-size:16px;color:#424245;max-width:34ch}
+  .big span{display:block;margin-top:14px;font-size:14px;color:var(--dim)}
+  .clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+  .clips video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#000}
+  figcaption{margin-top:14px;font-size:15px;color:#424245;max-width:36ch}
+  figcaption b{display:block;font-size:17px;font-weight:600;letter-spacing:-.015em;color:var(--fg)}
+  dl > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:14px 0;border-top:1px solid rgba(0,0,0,.07)}
+  dl > div:first-child{border-top:0;padding-top:4px}
+  dt{font-size:16px;font-weight:600;letter-spacing:-.01em}
+  dd{font-size:16px;color:#424245}
+  .again{display:flex;justify-content:center;border-top:1px solid var(--line);padding-top:clamp(36px,6vh,56px)}
+  .again .go{max-width:360px;margin-top:0}
+
   footer{padding:22px var(--gutter);font-size:12px;color:#86868b;border-top:1px solid rgba(0,0,0,.06)}
 
   @media (max-width:860px){
@@ -123,10 +148,19 @@
     .swatches{margin-top:14px}
     .name{margin-top:12px}
     .pay{margin-top:22px;padding-top:20px}
+    .info{max-width:calc(520px + 2*var(--gutter))}
+    .info section{grid-template-columns:minmax(0,1fr)}
+    .big{grid-template-columns:minmax(0,1fr);gap:12px}
+    .clips{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+    .clips video{border-radius:12px}
+    figcaption{margin-top:9px;font-size:14px}
+    figcaption b{font-size:15px}
     .go{margin-top:18px}
   }
   /* phones: all eight dots share one row */
   @media (max-width:460px){ .swatches{flex-wrap:nowrap;gap:9px} .swatches label{flex:1 1 0;max-width:40px;width:auto;height:auto;aspect-ratio:1} }
+  @media (max-width:520px){ dl > div{grid-template-columns:minmax(0,1fr);gap:3px} }
+  @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
   @media (prefers-reduced-motion:reduce){ .shot img,.shot::before{transition:none} }
 </style>
 </head>
@@ -152,6 +186,8 @@
 
     <div>
       <h1><small>Founders' Edition</small>Buy Prism</h1>
+      <p class="what">A desk lamp that turns your desk into a touchscreen. It sees your paper and your hands, and you tap what it shows.</p>
+      <a class="more" href="#does">What it does, what's in the box, specs</a>
 
       <fieldset>
         <legend class="q">Color. <span>Pick your favorite.</span></legend>
@@ -176,6 +212,60 @@
     </div>
   </div>
 </main>
+
+<div class="info">
+  <section id="does" class="does">
+    <h2>What it does</h2>
+    <div class="big">
+      <div><b>Manage your agents</b><p>See what your AI agents are doing and answer them from your desk.</p><span>Coming soon</span></div>
+      <div><b>Developer SDK</b><p>Build your own apps for Prism.</p><span>Coming soon</span></div>
+    </div>
+    <div class="clips">
+      <figure><video muted loop playsinline preload="none" poster="../assets/film/homework.webp" src="../assets/film/homework.mp4" width="960" height="540" aria-hidden="true"></video><figcaption><b>Homework</b>Help right on your paper</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="../assets/film/piano.webp" src="../assets/film/piano.mp4" width="960" height="540" aria-hidden="true"></video><figcaption><b>Piano</b>Your own keys light up</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="../assets/film/games.webp" src="../assets/film/games.mp4" width="960" height="540" aria-hidden="true"></video><figcaption><b>Games</b>Air hockey, chess and more</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="../assets/film/reading.webp" src="../assets/film/reading.mp4" width="960" height="540" aria-hidden="true"></video><figcaption><b>Reading</b>Books on your desk</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="../assets/film/music.webp" src="../assets/film/music.mp4" width="960" height="540" aria-hidden="true"></video><figcaption><b>DJing</b>Spin the record with your hand</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="../assets/film/ask.webp" src="../assets/film/ask.mp4" width="960" height="540" aria-hidden="true"></video><figcaption><b>Ask anything</b>Out loud, answered on your desk</figcaption></figure>
+    </div>
+  </section>
+  <section id="box">
+    <h2>What's in the box</h2>
+    <div>
+      <dl>
+        <div><dt>Prism</dt><dd>Numbered, 1 to 50</dd></div>
+        <div><dt>Desk mount</dt><dd>Clamps to the edge of your desk</dd></div>
+        <div><dt>White desk mat</dt><dd>35.4 x 17.7 in, makes the picture brighter</dd></div>
+        <div><dt>Power cord</dt><dd>6 ft, US plug</dd></div>
+        <div><dt>Setup card</dt><dd>Scan it with your phone to get started</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="specs">
+    <h2>Specs</h2>
+    <div>
+      <dl>
+        <div><dt>Picture</dt><dd>25 x 14 in, 1280 x 720</dd></div>
+        <div><dt>Brightness</dt><dd>165 to 250 ANSI lumens. Best in the evening or normal room light, not direct sun.</dd></div>
+        <div><dt>Cameras</dt><dd>3D depth camera for touch, 8 MP camera for reading</dd></div>
+        <div><dt>Computer</dt><dd>8-core, 4 GB memory, 32 GB storage</dd></div>
+        <div><dt>Sound</dt><dd>Microphone and speaker built in</dd></div>
+        <div><dt>Wi-Fi</dt><dd>2.4 and 5 GHz, required</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="know">
+    <h2>Good to know</h2>
+    <div>
+      <dl>
+        <div><dt>AI</dt><dd>Included for 12 months, with a fair-use limit. No price set after that yet.</dd></div>
+        <div><dt>Ages</dt><dd>18 and up, required by the AI services it uses</dd></div>
+        <div><dt>Delivery</dt><dd>April 2027, once Prism has FCC authorization. Full refund any time before it ships.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <div class="again"><a class="go" href="#shot">Pick your color</a></div>
+</div>
 
 <footer>&copy; 2026 The Light Company. Only 50 Founders' Editions will be made.</footer>
 
@@ -231,6 +321,14 @@
     if(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
     go.classList.add('going');
   });
+
+  /* film loops play only while they're on screen, and not at all if someone asked for less motion */
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.isIntersecting){ var pr = e.target.play(); if(pr) pr.catch(function(){}); } else e.target.pause();
+    }); }, {threshold:.35});
+    document.querySelectorAll('.clips video').forEach(function(v){ v.muted = true; io.observe(v); });
+  }
 
   /* The email box. Answers land in the Google Form "Prism waitlist" */
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSecl_gXHI2zPjhCwdwrQQajHuzh3zF8sanDCvJtaIudGodwyg/formResponse';
